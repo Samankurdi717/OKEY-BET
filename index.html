@@ -43,7 +43,7 @@ button{border:1px solid var(--gold);background:linear-gradient(#f5d77c,#b77a24);
   const userResult=await window.okeySupabase.auth.getUser();
   if(userResult.error) throw userResult.error;
   const user=userResult.data.user;
-  const rowResult=await window.okeySupabase.from("profiles").select("first_name,last_name,nickname,full_name").eq("id",user.id).maybeSingle();
+  const rowResult=await window.okeySupabase.from("profiles").select("*").eq("id",user.id).maybeSingle();
   if(rowResult.error) throw rowResult.error;
   const row=rowResult.data||{};
   const name=[row.first_name,row.last_name].filter(Boolean).join(" ") || row.full_name || row.nickname || user.user_metadata?.full_name || user.email || "یاریزان";
